@@ -1,0 +1,363 @@
+---
+import Layout from "../layouts/Layout.astro";
+import TerminalAnimation from "../components/TerminalAnimation.astro";
+import {
+	Terminal,
+	BrainCircuit,
+	BarChart3,
+	FileText,
+	Zap,
+	Layers,
+	Github,
+	Download,
+} from "lucide-astro";
+---
+
+<Layout title="Tenrix | AI-Powered Data Analysis CLI">
+	<main class="min-h-screen">
+		<!-- Navigation -->
+		<nav
+			class="fixed top-0 w-full z-50 glass border-b border-zinc-800/50 px-6 py-4"
+		>
+			<div class="max-w-7xl mx-auto flex justify-between items-center">
+				<div class="flex items-center gap-2">
+					<span
+						class="text-2xl font-black text-white tracking-tighter"
+						>TENRIX</span
+					>
+				</div>
+				<div
+					class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-400"
+				>
+					<a
+						href="#features"
+						class="hover:text-white transition-colors">Features</a
+					>
+					<a
+						href="#methods"
+						class="hover:text-white transition-colors">Methods</a
+					>
+					<a
+						href="https://github.com/iskandar221201/tenrix_V.1"
+						target="_blank"
+						class="hover:text-white transition-colors flex items-center gap-2"
+					>
+						<Github size={16} /> GitHub
+					</a>
+				</div>
+				<a
+					href="https://github.com/iskandar221201/tenrix_V.1/releases/tag/installer"
+					class="btn-primary text-sm py-2"
+				>
+					Get Started
+				</a>
+			</div>
+		</nav>
+
+		<!-- Hero Section -->
+		<section class="relative pt-32 pb-24 px-6 overflow-hidden bg-grid">
+			<div
+				class="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-brand-primary/10 blur-[120px] rounded-full -z-10 animate-pulse"
+			>
+			</div>
+			<div
+				class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center"
+			>
+				<div>
+					<div
+						class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-primary/10 border border-brand-primary/20 text-brand-primary text-xs font-bold mb-8 badge-shimmer"
+					>
+						<Zap size={14} class="animate-pulse" /> NEW: Offline AI with
+						Ollama
+					</div>
+					<h1
+						class="text-6xl lg:text-8xl font-black text-white leading-[1] mb-8"
+					>
+						Stop Writing, <br />
+						<span class="text-gradient">Start Asking</span>
+					</h1>
+					<p
+						class="text-xl text-zinc-400 mb-12 max-w-xl leading-relaxed"
+					>
+						Tenrix is a powerful CLI data analysis tool that
+						combines 25+ statistical methods with advanced AI. Type
+						your question in plain language and let Tenrix handle
+						the rest.
+					</p>
+					<div class="flex flex-wrap gap-5">
+						<a
+							href="https://github.com/iskandar221201/tenrix_V.1/releases/tag/installer"
+							class="btn-primary flex items-center gap-2 text-lg"
+						>
+							<Download size={22} /> Download for Windows
+						</a>
+						<a
+							href="https://github.com/iskandar221201/tenrix_V.1"
+							target="_blank"
+							class="btn-secondary flex items-center gap-2 text-lg"
+						>
+							<Github size={22} /> View Source
+						</a>
+					</div>
+				</div>
+				<div class="relative group animate-float">
+					<div
+						class="absolute -inset-10 bg-brand-primary/20 blur-[100px] rounded-full -z-10 group-hover:bg-brand-primary/30 transition-all duration-1000"
+					>
+					</div>
+					<div
+						class="relative transition-transform duration-500 group-hover:scale-[1.02]"
+					>
+						<TerminalAnimation />
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Features Grid -->
+		<section id="features" class="py-24 px-6 bg-zinc-900/30">
+			<div class="max-w-7xl mx-auto">
+				<div class="text-center mb-16">
+					<h2 class="text-3xl lg:text-5xl font-black text-white mb-4">
+						Powerful Features
+					</h2>
+					<p class="text-zinc-400 max-w-2xl mx-auto">
+						Everything you need to analyze your data faster than
+						ever before.
+					</p>
+				</div>
+				<div class="grid md:grid-cols-3 gap-6">
+					{
+						[
+							{
+								icon: BrainCircuit,
+								title: "Natural Language Interface",
+								desc: "No SQL or Python needed. Just ask your question and get answers.",
+							},
+							{
+								icon: Terminal,
+								title: "Auto-Planner",
+								desc: "AI dynamically selects the best statistical method for your specific question.",
+							},
+							{
+								icon: BarChart3,
+								title: "25+ Statistical Methods",
+								desc: "From descriptive stats to complex time series forecasting and clustering.",
+							},
+							{
+								icon: FileText,
+								title: "PDF Report Export",
+								desc: "Generate presentation-ready reports with professional charts and AI summaries.",
+							},
+							{
+								icon: Zap,
+								title: "Multi-Provider AI",
+								desc: "Supports Gemini, OpenAI, Groq, or fully offline AI using Ollama.",
+							},
+							{
+								icon: Layers,
+								title: "Multi-Source Data",
+								desc: "Works seamlessly with CSV, Excel, SQLite, and SQL Database Dumps.",
+							},
+						].map((feature) => (
+							<div class="glass p-8 rounded-[2rem] hover:border-brand-primary/40 transition-all duration-500 group relative overflow-hidden">
+								<div class="absolute inset-0 bg-gradient-to-br from-brand-primary/0 via-brand-primary/0 to-brand-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+								<div class="w-14 h-14 bg-zinc-900/80 rounded-2xl flex items-center justify-center text-brand-primary mb-6 group-hover:scale-110 transition-transform duration-500 border border-white/5 group-hover:border-brand-primary/30 group-hover:shadow-[0_0_20px_rgba(14,165,233,0.3)]">
+									<feature.icon size={28} />
+								</div>
+								<h3 class="text-2xl font-bold text-white mb-3 group-hover:text-brand-primary transition-colors">
+									{feature.title}
+								</h3>
+								<p class="text-zinc-400 text-base leading-relaxed group-hover:text-zinc-300 transition-colors">
+									{feature.desc}
+								</p>
+							</div>
+						))
+					}
+				</div>
+			</div>
+		</section>
+
+		<!-- Getting Started / Installation -->
+		<section id="install" class="py-32 px-6 relative overflow-hidden">
+			<div
+				class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-brand-primary/10 blur-[150px] rounded-full -z-10"
+			>
+			</div>
+			<div class="max-w-4xl mx-auto">
+				<div
+					class="glass-darker p-10 lg:p-20 rounded-[3rem] text-center border-white/10 relative overflow-hidden group"
+				>
+					<div
+						class="absolute inset-0 bg-gradient-to-b from-brand-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700"
+					>
+					</div>
+					<h2
+						class="text-4xl lg:text-6xl font-black text-white mb-8 text-center"
+					>
+						Ready to dive in?
+					</h2>
+					<p
+						class="max-w-xl mx-auto mb-12 text-zinc-400 text-lg leading-relaxed"
+					>
+						Install Tenrix via GitHub or download the standalone
+						installer for Windows.
+					</p>
+
+					<div
+						class="bg-black/40 backdrop-blur-md p-8 rounded-2xl border border-white/5 text-left mb-12 overflow-hidden relative group/code shadow-2xl"
+					>
+						<div class="flex items-center justify-between mb-6">
+							<span
+								class="text-xs font-mono text-zinc-500 uppercase tracking-[0.2em]"
+								>Quick Install</span
+							>
+							<div class="flex gap-1.5">
+								<div
+									class="w-2.5 h-2.5 rounded-full bg-zinc-800"
+								>
+								</div>
+								<div
+									class="w-2.5 h-2.5 rounded-full bg-zinc-800"
+								>
+								</div>
+								<div
+									class="w-2.5 h-2.5 rounded-full bg-zinc-800"
+								>
+								</div>
+							</div>
+						</div>
+						<code
+							class="text-zinc-300 font-mono text-base sm:text-lg block leading-relaxed"
+						>
+							<span class="text-brand-primary">git</span> clone https://github.com/iskandar221201/tenrix_V.1.git
+							<br />
+							<span class="text-brand-primary">cd</span> tenrix_V.1
+							<br />
+							<span class="text-brand-primary">pip</span> install -r
+							requirements.txt <br />
+							<span class="text-brand-primary">python</span> main.py
+						</code>
+					</div>
+
+					<div class="flex flex-wrap justify-center gap-6">
+						<a
+							href="https://github.com/iskandar221201/tenrix_V.1/releases/tag/installer"
+							class="btn-primary flex items-center gap-3 text-lg"
+						>
+							<Download size={24} /> Get the Installer
+						</a>
+						<a
+							href="https://github.com/iskandar221201/tenrix_V.1"
+							target="_blank"
+							class="btn-secondary flex items-center gap-3 text-lg"
+						>
+							<Github size={24} /> View on GitHub
+						</a>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Analytical Capabilities -->
+		<section id="methods" class="py-32 px-6">
+			<div class="max-w-7xl mx-auto">
+				<div
+					class="glass-darker overflow-hidden rounded-[2.5rem] border-white/10 shadow-2xl"
+				>
+					<div
+						class="p-10 lg:p-16 border-b border-white/5 bg-white/5"
+					>
+						<h2 class="text-4xl font-black text-white mb-4">
+							Analytical Capabilities
+						</h2>
+						<p class="text-zinc-400 text-lg">
+							Powered by industry-standard libraries: <span
+								class="text-zinc-200">scipy</span
+							>,
+							<span class="text-zinc-200">scikit-learn</span>, and <span
+								class="text-zinc-200">prophet</span
+							>.
+						</p>
+					</div>
+					<div
+						class="grid md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-zinc-800"
+					>
+						{
+							[
+								{
+									cat: "Descriptive",
+									items: [
+										"T-Tests",
+										"ANOVA",
+										"Correlation",
+										"Summary Stats",
+									],
+								},
+								{
+									cat: "Regression",
+									items: ["Linear", "Logistic", "Polynomial"],
+								},
+								{
+									cat: "Time Series",
+									items: [
+										"Prophet Forecasting",
+										"ARIMA",
+										"Trend Analysis",
+									],
+								},
+								{
+									cat: "Discovery",
+									items: [
+										"K-Means",
+										"PCA",
+										"Anomaly Detection",
+									],
+								},
+							].map((group) => (
+								<div class="p-8">
+									<h4 class="text-brand-primary font-bold mb-4 uppercase text-xs tracking-widest">
+										{group.cat}
+									</h4>
+									<ul class="space-y-3">
+										{group.items.map((item) => (
+											<li class="text-zinc-300 text-sm flex items-center gap-2">
+												<div class="w-1 h-1 bg-brand-primary rounded-full" />
+												{item}
+											</li>
+										))}
+									</ul>
+								</div>
+							))
+						}
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Footer -->
+		<footer class="py-12 border-t border-zinc-900 px-6">
+			<div
+				class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6"
+			>
+				<div class="flex items-center gap-2">
+					<span class="text-xl font-black text-white tracking-tighter"
+						>TENRIX</span
+					>
+					<span class="text-zinc-500 text-sm"
+						>© {new Date().getFullYear()}. All rights reserved.</span
+					>
+				</div>
+				<div class="flex items-center gap-8">
+					<a
+						href="https://github.com/iskandar221201/tenrix_V.1"
+						target="_blank"
+						class="text-zinc-400 hover:text-white transition-colors"
+					>
+						<Github size={20} />
+					</a>
+				</div>
+			</div>
+		</footer>
+	</main>
+</Layout>

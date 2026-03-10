@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+    --color-brand-primary: #0ea5e9;
+    --color-brand-secondary: #8b5cf6;
+    --color-brand-accent: #10b981;
+    --font-sans: 'Outfit', sans-serif;
+}
+
+@layer base {
+    body {
+        @apply bg-zinc-950 text-zinc-100 antialiased selection:bg-brand-primary/30;
+        font-family: var(--font-sans);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        @apply font-bold tracking-tight;
+    }
+}
+
+@layer components {
+    .glass {
+        @apply bg-zinc-900/40 backdrop-blur-xl border border-white/5 shadow-2xl;
+    }
+
+    .glass-darker {
+        @apply bg-zinc-950/60 backdrop-blur-2xl border border-white/5 shadow-2xl;
+    }
+
+    .btn-primary {
+        @apply px-6 py-3 bg-brand-primary hover:bg-brand-primary/90 text-white font-semibold rounded-xl transition-all duration-300 shadow-lg shadow-brand-primary/25 hover:shadow-brand-primary/40 hover:-translate-y-0.5 active:scale-[0.98] border border-white/10;
+    }
+
+    .btn-secondary {
+        @apply px-6 py-3 bg-zinc-900/50 hover:bg-zinc-800/80 text-white font-semibold rounded-xl transition-all duration-300 border border-white/5 hover:-translate-y-0.5 active:scale-[0.98] backdrop-blur-sm;
+    }
+
+    .text-gradient {
+        @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-primary via-brand-secondary to-brand-primary bg-[length:200%_auto] animate-shimmer;
+    }
+
+    .badge-shimmer {
+        @apply relative overflow-hidden before:absolute before:inset-0 before:-translate-x-full before:animate-[shimmer_2s_infinite] before:bg-gradient-to-r before:from-transparent before:via-white/10 before:to-transparent;
+    }
+}
+
+@layer utilities {
+    .animate-float {
+        animation: float 6s ease-in-out infinite;
+    }
+
+    .animate-shimmer {
+        animation: shimmer 3s linear infinite;
+    }
+
+    .bg-grid {
+        background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.05) 1px, transparent 0);
+        background-size: 40px 40px;
+    }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.cursor-blink {
+    animation: blink 1s step-end infinite;
+}
