@@ -5,6 +5,24 @@
     --color-brand-secondary: #8b5cf6;
     --color-brand-accent: #10b981;
     --font-sans: 'Outfit', sans-serif;
+
+    --animate-shimmer: shimmer 3s linear infinite;
+    --animate-float: float 6s ease-in-out infinite;
+
+    @keyframes shimmer {
+        from { background-position: -200% 0; }
+        to { background-position: 200% 0; }
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-20px); }
+    }
+
+    @keyframes blink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0; }
+    }
 }
 
 @layer base {
@@ -40,38 +58,15 @@
     }
 
     .badge-shimmer {
-        @apply relative overflow-hidden before:absolute before:inset-0 before:-translate-x-full before:animate-[shimmer_2s_infinite] before:bg-gradient-to-r before:from-transparent before:via-white/10 before:to-transparent;
+        @apply relative overflow-hidden before:absolute before:inset-0 before:-translate-x-full before:animate-shimmer before:bg-gradient-to-r before:from-transparent before:via-white/10 before:to-transparent;
     }
 }
 
 @layer utilities {
-    .animate-float {
-        animation: float 6s ease-in-out infinite;
-    }
-
-    .animate-shimmer {
-        animation: shimmer 3s linear infinite;
-    }
-
     .bg-grid {
         background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.05) 1px, transparent 0);
         background-size: 40px 40px;
     }
-}
-
-@keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-20px); }
-}
-
-@keyframes shimmer {
-    0% { background-position: -200% 0; }
-    100% { background-position: 200% 0; }
-}
-
-@keyframes blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0; }
 }
 
 .cursor-blink {
